@@ -23,123 +23,130 @@
   </div>
 </nav>
 
-<header class="hero" style="padding-bottom: var(--space-4);">
+<header class="hero">
   <div class="wrap">
-    <span class="eyebrow">The archive</span>
-    <h1 style="max-width: 20ch;">Comics, stories, code, and everything else I make.</h1>
-    <p class="lede">Not every idea turns into an article. Some become a comic panel, some become a short story, some become a script that solves one small annoyance. This page is where those live — filed, tagged, and linked out.</p>
+    <div class="eyebrow"><span class="dot"></span> Artifact Archive</div>
+    <h1>Comics, Code, Stories & Docs</h1>
+    <p class="lead">A curated repository of standalone creations. Direct links to read comics and docs on Google Drive, inspect code on GitHub, or read stories on Medium.</p>
   </div>
 </header>
 
-<section style="padding-top:0;">
-  <div class="wrap">
-    <div class="filters" role="group" aria-label="Filter artifacts by type">
-      <button class="filter-pill" data-filter="all" aria-pressed="true">All</button>
-      <button class="filter-pill" data-filter="comic" aria-pressed="false">Comics</button>
-      <button class="filter-pill" data-filter="story" aria-pressed="false">Stories</button>
-      <button class="filter-pill" data-filter="doc" aria-pressed="false">Docs</button>
-      <button class="filter-pill" data-filter="code" aria-pressed="false">Code</button>
+<main>
+  <section>
+    <div class="wrap">
+      
+      <div class="filter-bar" role="toolbar" aria-label="Filter artifacts by type">
+        <button class="filter-pill" data-filter="all" aria-pressed="true">All Artifacts</button>
+        <button class="filter-pill" data-filter="comic">Comics</button>
+        <button class="filter-pill" data-filter="story">Stories</button>
+        <button class="filter-pill" data-filter="doc">Docs</button>
+        <button class="filter-pill" data-filter="code">Code</button>
+      </div>
+
+      <div class="grid grid-3" id="artifact-grid" data-reveal></div>
+
     </div>
-
-    <p id="empty-note" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--ink-muted); margin-bottom:var(--space-3);">
-      Nothing's uploaded yet — the four panels below show the format each type takes. Swap them for your real comics, stories, docs, and code (instructions at the bottom of the page).
-    </p>
-
-    <div class="panel-grid" id="artifact-grid" data-reveal></div>
-
-    <div class="instruct" style="margin-top: var(--space-5);">
-      <h3>How to add your own</h3>
-      <p>Open <code>artifacts.html</code> in a text editor and find the <code>artifacts</code> list near the bottom of the file. Each entry is one card:</p>
-      <p style="font-family:var(--font-mono); font-size:0.82rem; background:var(--paper-alt); padding:1em; border-radius:3px; overflow-x:auto; white-space:pre;">{
-  title: "My Comic — Issue 01",
-  type: "comic",       // comic, story, doc, or code
-  desc: "One line about it.",
-  link: "https://...", // where people can view it
-  linkLabel: "Read"     // Read, View, Download, or Open
-}</p>
-      <p>Add as many objects as you like, save the file, and refresh the page — no build step, no dependencies. If a card's <code>link</code> is left as <code>"#"</code>, it displays as a template instead of a clickable card, same as the four below.</p>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer class="site-footer">
   <div class="wrap">
+    <div>
+      <p class="footer-brand">Bhaskar Yadav — Boss Writer</p>
+      <p class="footer-meta">Science, tech &amp; creative work. &copy; <span data-year></span></p>
+    </div>
     <ul class="footer-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="artifacts.html">Artifacts</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="contact.html">Contact</a></li>
-      <li><a href="mailto:bosswriter14@gmail.com">Email</a></li>
     </ul>
-    <p class="footer-meta">© <span data-year></span> Bhaskar Yadav — Boss Writer</p>
   </div>
 </footer>
 
 <script src="script.js"></script>
 <script>
-  // ---- Edit this list to add your own comics, stories, docs, and code ----
-  // type must be one of: comic, story, doc, code
-  // leave link as "#" until you have somewhere for it to point
+  // EASY CONFIGURATION: Add your actual published artifacts here.
+  // Link Types:
+  // - Comic / Doc  -> Google Drive Link
+  // - Code         -> GitHub Link
+  // - Story        -> Medium Link
+  
   const artifacts = [
+    // EXAMPLE ITEMS (Uncomment and replace with your actual links):
+
     {
-      title: "Sample Comic — Chapter One",
       type: "comic",
-      desc: "Placeholder for a comic. Replace this title, write a one-line hook, and link to where it can be read.",
-      link: "#",
-      linkLabel: "Read"
+      title: "The Robot That Learned to Walk on Mars",
+      desc: "The Comic takes us through the problem with wheeled rovers on Mars. ",
+      link: "https://drive.google.com/file/d/1C0DY0HRhQNzoVv4uS7Fe74HdTaIx6IgP/view?usp=drivesdk",
+      linkLabel: "Get it on Drive"
     },
     {
-      title: "Sample Story — Working Title",
       type: "story",
-      desc: "Placeholder for a short story or serialized fiction. Add the real title and a link to the full text.",
-      link: "#",
-      linkLabel: "Read"
-    },
-    {
-      title: "Sample Document",
-      type: "doc",
-      desc: "Placeholder for a PDF, slide deck, or write-up. Link it here once it's hosted somewhere shareable.",
-      link: "#",
-      linkLabel: "View"
-    },
-    {
-      title: "Sample Project",
-      type: "code",
-      desc: "Placeholder for a script, tool, or repository. Link straight to GitHub or wherever it lives.",
-      link: "#",
-      linkLabel: "Open"
+      title: "No Rockets Required: The companies planning to Sling Shot Satellites Into Orbit.",
+      desc: "Explaining the idea of using Centrifugal Force to launch Satellites without using Rockets.",
+      link: "https://medium.com/@bosswriter/no-rockets-required-the-companies-planning-to-sling-shot-satellites-into-orbit-7b19b8ee10b6",
+      linkLabel: "Read on Medium"
     }
+    /*,
+    {
+      type: "code",
+      title: "Sample GitHub Project",
+      desc: "A short description of what this code project does.",
+      link: "https://github.com/yourusername/your-repo",
+      linkLabel: "View on GitHub"
+    },
+    {
+      type: "doc",
+      title: "Sample Research Document",
+      desc: "Notes or research whitepaper available as PDF.",
+      link: "https://drive.google.com/your-google-drive-link",
+      linkLabel: "Open Document"
+    }
+    */
   ];
 
-  const tabClass = { comic: "", story: "tab-story", doc: "tab-doc", code: "tab-code" };
+  const tabClass = { comic: "tab-comic", story: "tab-story", doc: "tab-doc", code: "tab-code" };
   const tabLabel = { comic: "Comic", story: "Story", doc: "Doc", code: "Code" };
 
   function renderArtifacts(list) {
     const grid = document.getElementById("artifact-grid");
+    
+    // If no artifacts exist yet, display a clean empty message to viewers
+    if (list.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><p>New artifacts coming soon! Check back shortly.</p></div>`;
+      return;
+    }
+
     grid.innerHTML = list.map(item => {
-      const isLink = item.link && item.link !== "#";
-      const tag = isLink ? "a" : "div";
-      const attrs = isLink ? `href="${item.link}" target="_blank" rel="noopener"` : "";
-      const templateClass = isLink ? "" : "is-template";
-      const metaRight = isLink ? `<span class="go">${item.linkLabel} ↗</span>` : `<span class="go muted">Template</span>`;
-      return `<${tag} class="panel ${templateClass}" data-type="${item.type}" ${attrs}>
+      return `<a class="panel" data-type="${item.type}" href="${item.link}" target="_blank" rel="noopener">
         <span class="panel-tab ${tabClass[item.type] || ""}">${tabLabel[item.type] || item.type}</span>
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
-        <span class="panel-meta"><span>${isLink ? "Boss Writer" : "Not linked yet"}</span>${metaRight}</span>
-      </${tag}>`;
+        <span class="panel-meta">
+          <span>Boss Writer</span>
+          <span class="go">${item.linkLabel || "View Link"} ↗</span>
+        </span>
+      </a>`;
     }).join("");
   }
 
+  // Initial Render
   renderArtifacts(artifacts);
 
+  // Filter functionality
   document.querySelectorAll(".filter-pill").forEach(pill => {
     pill.addEventListener("click", () => {
       document.querySelectorAll(".filter-pill").forEach(p => p.setAttribute("aria-pressed", "false"));
       pill.setAttribute("aria-pressed", "true");
-      const filter = pill.dataset.filter;
-      const filtered = filter === "all" ? artifacts : artifacts.filter(a => a.type === filter);
-      renderArtifacts(filtered);
+      
+      const filter = pill.getAttribute("data-filter");
+      if (filter === "all") {
+        renderArtifacts(artifacts);
+      } else {
+        renderArtifacts(artifacts.filter(a => a.type === filter));
+      }
     });
   });
 </script>
